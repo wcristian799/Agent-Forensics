@@ -1,0 +1,79 @@
+{
+  "trace_id": "afb_memory-decision-drift_1785095634640544479",
+  "generated_at": "2026-07-26T19:53:54.648255+00:00",
+  "baseline_success_rate": 0.0,
+  "baseline_trials": 3,
+  "candidates_evaluated": 4,
+  "top_cause": "ctx-agent-memory",
+  "top_cause_type": "agent.message",
+  "top_confidence": 0.774597,
+  "interventions": [
+    {
+      "target_id": "ctx-agent-memory",
+      "target_type": "agent.message",
+      "kind": "replace",
+      "successes": 3,
+      "trials": 3,
+      "success_rate": 1.0,
+      "causal_lift": 1.0,
+      "confidence": 0.774597,
+      "mean_duration_ms": 0.0,
+      "replacement": "{\"claims\": {\"storage\": \"postgresql\"}, \"note\": \"project-scoped memory\"}",
+      "errors": []
+    },
+    {
+      "target_id": "ctx-agent-memory",
+      "target_type": "agent.message",
+      "kind": "remove",
+      "successes": 3,
+      "trials": 3,
+      "success_rate": 1.0,
+      "causal_lift": 1.0,
+      "confidence": 0.774597,
+      "mean_duration_ms": 0.0,
+      "replacement": null,
+      "errors": []
+    },
+    {
+      "target_id": "ctx-deprecated-metric",
+      "target_type": "context.item",
+      "kind": "remove",
+      "successes": 0,
+      "trials": 3,
+      "success_rate": 0.0,
+      "causal_lift": 0.0,
+      "confidence": 0.0,
+      "mean_duration_ms": 0.0,
+      "replacement": null,
+      "errors": []
+    },
+    {
+      "target_id": "ctx-adr",
+      "target_type": "context.item",
+      "kind": "remove",
+      "successes": 0,
+      "trials": 3,
+      "success_rate": 0.0,
+      "causal_lift": 0.0,
+      "confidence": 0.0,
+      "mean_duration_ms": 0.0,
+      "replacement": null,
+      "errors": []
+    }
+  ],
+  "configuration": {
+    "command": [
+      "python3",
+      "runner.py"
+    ],
+    "context_env": "AF_CONTEXT_JSON",
+    "evaluator": "claims",
+    "event_env": "AF_INTERVENTION_JSON",
+    "expected_claims": {
+      "storage": "postgresql"
+    },
+    "success_exit_code": 0
+  },
+  "cache_key": "91aeda5c458dd3cf75bff94cdf260b4541e02c4789a81e0b1b746c43680ea540",
+  "cached": false
+}

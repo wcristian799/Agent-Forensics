@@ -1,0 +1,69 @@
+# Agent Forensics 1.0
+
+**Causal debugging, deterministic replay and observability for software-engineering agents.**
+
+The complete Portuguese README is available in [`README.md`](README.md). This English guide covers the public interface and integration surface.
+
+## What it does
+
+Agent Forensics records a failing agent execution, freezes workspace/network evidence, replays it, and runs counterfactual interventions over context items, messages and tool results. It ranks interventions by observed success lift instead of asking another LLM to speculate from logs.
+
+## 1.0 feature set
+
+- context/message/tool-result removal and replacement;
+- repeated parallel trials, diagnosis cache and `ddmin`;
+- local or hardened Docker replay;
+- HTTP record/replay proxy and structured redaction;
+- Python SDK, sync/async decorators and framework adapters;
+- web dashboard, trace explorer, REST API v1 and OpenAPI 3.1;
+- SHA-256 integrity, safe `.aftrace`, optional AES-GCM, HMAC signatures, hash-chained audit and retention purge;
+- GitHub, GitLab, Slack, generic webhook, CI summary, OTLP, S3/MinIO and PostgreSQL;
+- content-addressed incremental workspace snapshots;
+- controlled AgentFailBench and SWE-bench trace bridge.
+
+## Install
+
+```bash
+git clone https://github.com/wcristian799/Agent-Forensics.git
+cd Agent-Forensics
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+af doctor
+```
+
+Optional extras:
+
+```bash
+pip install '.[s3]'
+pip install '.[postgres]'
+pip install '.[crypto]'
+```
+
+## Five-minute workflow
+
+```bash
+af record --cwd examples --store examples/.af/traces \
+  --diagnosis-config examples/diagnosis.json -- python3 demo_agent.py
+
+af replay examples/.af/traces/<trace-id>
+af diagnose examples/.af/traces/<trace-id> --trials 3 --workers 4
+af minimize examples/.af/traces/<trace-id>
+af server --store examples/.af/traces
+```
+
+## Verified release results
+
+- 59 automated tests passing;
+- 77% statement coverage;
+- AgentFailBench: 12/12 counterfactual top-1 versus 6/12 log heuristic;
+- 12 controlled cases, 48 interventions and 180 trial executions;
+- clean-wheel install and record/replay/pack/unpack smoke test.
+
+The benchmark is synthetic and controlled; it does not claim universal 100% production accuracy.
+
+For SDK, integrations, security, API and detailed examples, see the complete [`README.md`](README.md) and [`docs/`](docs/).
+
+## License
+
+Apache-2.0.

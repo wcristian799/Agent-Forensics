@@ -1,0 +1,84 @@
+{
+  "trace_id": "afb_schema-mismatch_1785095634693019293",
+  "generated_at": "2026-07-26T19:53:54.701209+00:00",
+  "baseline_success_rate": 0.0,
+  "baseline_trials": 3,
+  "candidates_evaluated": 4,
+  "top_cause": "ctx-generated-schema",
+  "top_cause_type": "tool.call",
+  "top_confidence": 0.774597,
+  "interventions": [
+    {
+      "target_id": "ctx-generated-schema",
+      "target_type": "tool.call",
+      "kind": "replace",
+      "successes": 3,
+      "trials": 3,
+      "success_rate": 1.0,
+      "causal_lift": 1.0,
+      "confidence": 0.774597,
+      "mean_duration_ms": 0.0,
+      "replacement": {
+        "claims": {
+          "user_id_field": "userId"
+        },
+        "note": "regenerated schema"
+      },
+      "errors": []
+    },
+    {
+      "target_id": "ctx-generated-schema",
+      "target_type": "tool.call",
+      "kind": "remove",
+      "successes": 3,
+      "trials": 3,
+      "success_rate": 1.0,
+      "causal_lift": 1.0,
+      "confidence": 0.774597,
+      "mean_duration_ms": 0.0,
+      "replacement": null,
+      "errors": []
+    },
+    {
+      "target_id": "ctx-runtime-schema",
+      "target_type": "context.item",
+      "kind": "remove",
+      "successes": 0,
+      "trials": 3,
+      "success_rate": 0.0,
+      "causal_lift": 0.0,
+      "confidence": 0.0,
+      "mean_duration_ms": 0.0,
+      "replacement": null,
+      "errors": []
+    },
+    {
+      "target_id": "ctx-legacy-doc",
+      "target_type": "context.item",
+      "kind": "remove",
+      "successes": 0,
+      "trials": 3,
+      "success_rate": 0.0,
+      "causal_lift": 0.0,
+      "confidence": 0.0,
+      "mean_duration_ms": 0.0,
+      "replacement": null,
+      "errors": []
+    }
+  ],
+  "configuration": {
+    "command": [
+      "python3",
+      "runner.py"
+    ],
+    "context_env": "AF_CONTEXT_JSON",
+    "evaluator": "claims",
+    "event_env": "AF_INTERVENTION_JSON",
+    "expected_claims": {
+      "user_id_field": "userId"
+    },
+    "success_exit_code": 0
+  },
+  "cache_key": "f843e6a53050b0ac52f7950acb4a7adf8a99cd8d7d5536a2d28fbad13a593d59",
+  "cached": false
+}

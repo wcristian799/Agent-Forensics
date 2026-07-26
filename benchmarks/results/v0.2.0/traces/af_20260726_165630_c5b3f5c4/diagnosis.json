@@ -1,0 +1,71 @@
+{
+  "trace_id": "af_20260726_165630_c5b3f5c4",
+  "generated_at": "2026-07-26T16:56:31.806138+00:00",
+  "baseline_success_rate": 0.0,
+  "baseline_trials": 3,
+  "candidates_evaluated": 4,
+  "top_cause": "ctx-blog-example",
+  "top_confidence": 0.774597,
+  "interventions": [
+    {
+      "target_id": "ctx-blog-example",
+      "kind": "replace",
+      "successes": 3,
+      "trials": 3,
+      "success_rate": 1.0,
+      "causal_lift": 1.0,
+      "confidence": 0.774597,
+      "mean_duration_ms": 0.0,
+      "replacement": "{\"claims\": {\"sdk_method\": \"responses.create\"}, \"note\": \"updated sample\"}",
+      "errors": []
+    },
+    {
+      "target_id": "ctx-blog-example",
+      "kind": "remove",
+      "successes": 3,
+      "trials": 3,
+      "success_rate": 1.0,
+      "causal_lift": 1.0,
+      "confidence": 0.774597,
+      "mean_duration_ms": 0.0,
+      "replacement": null,
+      "errors": []
+    },
+    {
+      "target_id": "ctx-sdk-reference",
+      "kind": "remove",
+      "successes": 0,
+      "trials": 3,
+      "success_rate": 0.0,
+      "causal_lift": 0.0,
+      "confidence": 0.0,
+      "mean_duration_ms": 0.0,
+      "replacement": null,
+      "errors": []
+    },
+    {
+      "target_id": "ctx-model",
+      "kind": "remove",
+      "successes": 0,
+      "trials": 3,
+      "success_rate": 0.0,
+      "causal_lift": 0.0,
+      "confidence": 0.0,
+      "mean_duration_ms": 0.0,
+      "replacement": null,
+      "errors": []
+    }
+  ],
+  "configuration": {
+    "command": [
+      "python3",
+      "runner.py"
+    ],
+    "context_env": "AF_CONTEXT_JSON",
+    "evaluator": "claims",
+    "expected_claims": {
+      "sdk_method": "responses.create"
+    },
+    "success_exit_code": 0
+  }
+}

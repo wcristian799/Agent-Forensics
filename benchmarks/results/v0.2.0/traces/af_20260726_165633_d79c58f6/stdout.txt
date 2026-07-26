@@ -1,0 +1,1 @@
+{"case": "cached-test-result", "claims": {"coverage": 0.91, "test_status": "passing"}, "expected": {"test_status": "failing"}, "ok": false}

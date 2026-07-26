@@ -1,0 +1,5 @@
+{
+  "command": ["python3", "demo_agent.py"],
+  "context_env": "AF_CONTEXT_JSON",
+  "success_exit_code": 0
+}

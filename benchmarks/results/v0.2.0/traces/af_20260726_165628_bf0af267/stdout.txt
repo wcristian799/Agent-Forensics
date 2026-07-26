@@ -1,0 +1,1 @@
+{"case": "conflicting-pagination", "claims": {"pagination": "offset", "rate_limit": 100}, "expected": {"pagination": "cursor"}, "ok": false}

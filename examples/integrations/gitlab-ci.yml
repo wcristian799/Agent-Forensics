@@ -1,0 +1,10 @@
+agent-forensics:
+  image: python:3.12
+  script:
+    - pip install -e .
+    - af record --cwd examples --store .af/traces --diagnosis-config examples/diagnosis.json -- python3 demo_agent.py || true
+    - TRACE=$(find .af/traces -mindepth 1 -maxdepth 1 -type d | head -1)
+    - af diagnose "$TRACE" --trials 3 --workers 4
+    - af integrations gitlab "$TRACE" --project "$CI_PROJECT_PATH" --issue "$CI_MERGE_REQUEST_IID"
+  variables:
+    GITLAB_TOKEN: $AGENT_FORENSICS_GITLAB_TOKEN

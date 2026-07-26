@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python3",
+    "runner.py"
+  ],
+  "created_at": "2026-07-26T19:53:54.651429+00:00",
+  "cwd": "/tmp/af-bench-wrong-branch-context-6etb20wv",
+  "duration_ms": 0,
+  "exit_code": 1,
+  "metadata": {
+    "benchmark": {
+      "case_id": "wrong-branch-context",
+      "suite": "AgentFailBench",
+      "synthetic": true
+    },
+    "diagnosis": {
+      "command": [
+        "python3",
+        "runner.py"
+      ],
+      "context_env": "AF_CONTEXT_JSON",
+      "evaluator": "claims",
+      "event_env": "AF_INTERVENTION_JSON",
+      "expected_claims": {
+        "feature_flag": "payments_v3"
+      },
+      "success_exit_code": 0
+    }
+  },
+  "name": "benchmark:wrong-branch-context",
+  "schema_version": "2.0",
+  "status": "failed",
+  "stderr_sha256": null,
+  "stdout_sha256": null,
+  "trace_id": "afb_wrong-branch-context_1785095634651427145",
+  "workspace_archived": true
+}

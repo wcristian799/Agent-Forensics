@@ -1,0 +1,42 @@
+{
+  "files": {
+    "diagnosis.json": {
+      "sha256": "266fc31119162282cb9aa6834987a76fdc9d6187f01b43fcfeba05ece46fbf5b",
+      "size": 2050
+    },
+    "events.jsonl": {
+      "sha256": "a40c315b40f31b7188f58ed552520d19630dea875b8fc54eec50758138fb6941",
+      "size": 2013
+    },
+    "manifest.json": {
+      "sha256": "b68b8d9ceb6eb4c3bd22658d85c713cf930c403901d90f76de762b98f58b7fd8",
+      "size": 887
+    },
+    "stderr.txt": {
+      "sha256": "fa62380dc62296818d2715be688ece0e7ba1b6eca6cb71014f45dd4d86a50cb2",
+      "size": 28
+    },
+    "stdout.txt": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "workspace-after.json": {
+      "sha256": "65699b2b222ea8fbfb7306c28969bdeaa687468b9ed0bdbd596830f8a1233ac4",
+      "size": 279
+    },
+    "workspace-before.json": {
+      "sha256": "65699b2b222ea8fbfb7306c28969bdeaa687468b9ed0bdbd596830f8a1233ac4",
+      "size": 279
+    },
+    "workspace-before.tar.gz": {
+      "sha256": "f773cd160c327da461ffa3cd73c8d361f9feadf695cc393a40c86565db48c5b9",
+      "size": 691
+    },
+    "workspace-diff.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "size": 3
+    }
+  },
+  "generated_at": "2026-07-26T19:53:54.660153+00:00",
+  "schema": "agent-forensics.integrity/v1"
+}

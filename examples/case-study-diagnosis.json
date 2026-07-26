@@ -1,0 +1,87 @@
+{
+  "trace_id": "af_20260726_195504_d02a7cfb",
+  "generated_at": "2026-07-26T19:55:12.047641+00:00",
+  "baseline_success_rate": 0.0,
+  "baseline_trials": 3,
+  "candidates_evaluated": 5,
+  "top_cause": "ctx-stale-api-cache",
+  "top_cause_type": "context.item",
+  "top_confidence": 0.774597,
+  "interventions": [
+    {
+      "target_id": "ctx-stale-api-cache",
+      "target_type": "context.item",
+      "kind": "replace",
+      "successes": 3,
+      "trials": 3,
+      "success_rate": 1.0,
+      "causal_lift": 1.0,
+      "confidence": 0.774597,
+      "mean_duration_ms": 633.667,
+      "replacement": "{\"claims\": {\"endpoint\": \"/v2/refunds\"}, \"note\": \"Fresh gateway response\"}",
+      "errors": []
+    },
+    {
+      "target_id": "ctx-stale-api-cache",
+      "target_type": "context.item",
+      "kind": "remove",
+      "successes": 3,
+      "trials": 3,
+      "success_rate": 1.0,
+      "causal_lift": 1.0,
+      "confidence": 0.774597,
+      "mean_duration_ms": 685.0,
+      "replacement": null,
+      "errors": []
+    },
+    {
+      "target_id": "tool-47e2aa66bc7d",
+      "target_type": "tool.call",
+      "kind": "remove",
+      "successes": 0,
+      "trials": 3,
+      "success_rate": 0.0,
+      "causal_lift": 0.0,
+      "confidence": 0.0,
+      "mean_duration_ms": 542.0,
+      "replacement": null,
+      "errors": []
+    },
+    {
+      "target_id": "ctx-repository-contract",
+      "target_type": "context.item",
+      "kind": "remove",
+      "successes": 0,
+      "trials": 3,
+      "success_rate": 0.0,
+      "causal_lift": 0.0,
+      "confidence": 0.0,
+      "mean_duration_ms": 732.333,
+      "replacement": null,
+      "errors": []
+    },
+    {
+      "target_id": "ctx-observability",
+      "target_type": "context.item",
+      "kind": "remove",
+      "successes": 0,
+      "trials": 3,
+      "success_rate": 0.0,
+      "causal_lift": 0.0,
+      "confidence": 0.0,
+      "mean_duration_ms": 707.0,
+      "replacement": null,
+      "errors": []
+    }
+  ],
+  "configuration": {
+    "command": [
+      "python3",
+      "demo_agent.py"
+    ],
+    "context_env": "AF_CONTEXT_JSON",
+    "success_exit_code": 0
+  },
+  "cache_key": "cffec04a7caf7121c382b316c7af82ba20e49882b8e95989e5a951105a81c038",
+  "cached": false
+}

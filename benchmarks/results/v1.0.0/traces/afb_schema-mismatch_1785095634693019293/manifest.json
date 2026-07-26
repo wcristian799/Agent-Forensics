@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python3",
+    "runner.py"
+  ],
+  "created_at": "2026-07-26T19:53:54.693021+00:00",
+  "cwd": "/tmp/af-bench-schema-mismatch-hlpcd3hj",
+  "duration_ms": 0,
+  "exit_code": 1,
+  "metadata": {
+    "benchmark": {
+      "case_id": "schema-mismatch",
+      "suite": "AgentFailBench",
+      "synthetic": true
+    },
+    "diagnosis": {
+      "command": [
+        "python3",
+        "runner.py"
+      ],
+      "context_env": "AF_CONTEXT_JSON",
+      "evaluator": "claims",
+      "event_env": "AF_INTERVENTION_JSON",
+      "expected_claims": {
+        "user_id_field": "userId"
+      },
+      "success_exit_code": 0
+    }
+  },
+  "name": "benchmark:schema-mismatch",
+  "schema_version": "2.0",
+  "status": "failed",
+  "stderr_sha256": null,
+  "stdout_sha256": null,
+  "trace_id": "afb_schema-mismatch_1785095634693019293",
+  "workspace_archived": true
+}

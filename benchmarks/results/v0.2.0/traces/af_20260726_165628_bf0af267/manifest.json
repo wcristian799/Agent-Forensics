@@ -1,0 +1,35 @@
+{
+  "command": [
+    "python3",
+    "launch.py"
+  ],
+  "created_at": "2026-07-26T16:56:28.715297+00:00",
+  "cwd": "/tmp/af-bench-conflicting-pagination-6vhkvbv8",
+  "duration_ms": 1012,
+  "exit_code": 1,
+  "metadata": {
+    "captured_env": {
+      "CI": "true",
+      "PYTHONPATH": "src"
+    },
+    "diagnosis": {
+      "command": [
+        "python3",
+        "runner.py"
+      ],
+      "context_env": "AF_CONTEXT_JSON",
+      "evaluator": "claims",
+      "expected_claims": {
+        "pagination": "cursor"
+      },
+      "success_exit_code": 0
+    }
+  },
+  "name": "benchmark:conflicting-pagination",
+  "schema_version": "1.0",
+  "status": "failed",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "61b0e0fa7680827b0c2277ecad5277050ba91d50b72dcf8eedb43b54a8959ae4",
+  "trace_id": "af_20260726_165628_bf0af267",
+  "workspace_archived": true
+}

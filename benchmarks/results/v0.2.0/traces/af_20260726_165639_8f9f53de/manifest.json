@@ -1,0 +1,35 @@
+{
+  "command": [
+    "python3",
+    "launch.py"
+  ],
+  "created_at": "2026-07-26T16:56:39.026604+00:00",
+  "cwd": "/tmp/af-bench-human-feedback-loss-fa54xkxz",
+  "duration_ms": 999,
+  "exit_code": 1,
+  "metadata": {
+    "captured_env": {
+      "CI": "true",
+      "PYTHONPATH": "src"
+    },
+    "diagnosis": {
+      "command": [
+        "python3",
+        "runner.py"
+      ],
+      "context_env": "AF_CONTEXT_JSON",
+      "evaluator": "claims",
+      "expected_claims": {
+        "delete_mode": "soft"
+      },
+      "success_exit_code": 0
+    }
+  },
+  "name": "benchmark:human-feedback-loss",
+  "schema_version": "1.0",
+  "status": "failed",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "9eeac449f9b07e2374c22fdba430a5154ee34a010043e19dbbd4e6caaa4381ba",
+  "trace_id": "af_20260726_165639_8f9f53de",
+  "workspace_archived": true
+}

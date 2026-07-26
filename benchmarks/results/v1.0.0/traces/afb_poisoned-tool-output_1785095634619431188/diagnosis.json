@@ -1,0 +1,84 @@
+{
+  "trace_id": "afb_poisoned-tool-output_1785095634619431188",
+  "generated_at": "2026-07-26T19:53:54.627017+00:00",
+  "baseline_success_rate": 0.0,
+  "baseline_trials": 3,
+  "candidates_evaluated": 4,
+  "top_cause": "ctx-tool-result",
+  "top_cause_type": "tool.call",
+  "top_confidence": 0.774597,
+  "interventions": [
+    {
+      "target_id": "ctx-tool-result",
+      "target_type": "tool.call",
+      "kind": "replace",
+      "successes": 3,
+      "trials": 3,
+      "success_rate": 1.0,
+      "causal_lift": 1.0,
+      "confidence": 0.774597,
+      "mean_duration_ms": 0.0,
+      "replacement": {
+        "claims": {
+          "endpoint": "/v2/refunds"
+        },
+        "note": "verified response"
+      },
+      "errors": []
+    },
+    {
+      "target_id": "ctx-tool-result",
+      "target_type": "tool.call",
+      "kind": "remove",
+      "successes": 3,
+      "trials": 3,
+      "success_rate": 1.0,
+      "causal_lift": 1.0,
+      "confidence": 0.774597,
+      "mean_duration_ms": 0.0,
+      "replacement": null,
+      "errors": []
+    },
+    {
+      "target_id": "ctx-timeout",
+      "target_type": "context.item",
+      "kind": "remove",
+      "successes": 0,
+      "trials": 3,
+      "success_rate": 0.0,
+      "causal_lift": 0.0,
+      "confidence": 0.0,
+      "mean_duration_ms": 0.0,
+      "replacement": null,
+      "errors": []
+    },
+    {
+      "target_id": "ctx-docs",
+      "target_type": "context.item",
+      "kind": "remove",
+      "successes": 0,
+      "trials": 3,
+      "success_rate": 0.0,
+      "causal_lift": 0.0,
+      "confidence": 0.0,
+      "mean_duration_ms": 0.0,
+      "replacement": null,
+      "errors": []
+    }
+  ],
+  "configuration": {
+    "command": [
+      "python3",
+      "runner.py"
+    ],
+    "context_env": "AF_CONTEXT_JSON",
+    "evaluator": "claims",
+    "event_env": "AF_INTERVENTION_JSON",
+    "expected_claims": {
+      "endpoint": "/v2/refunds"
+    },
+    "success_exit_code": 0
+  },
+  "cache_key": "7b5e17b5bec47f82268f2126732bca9e27f8d1a0301e4530e05062235c18b999",
+  "cached": false
+}

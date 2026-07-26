@@ -1,0 +1,611 @@
+[
+  {
+    "id": "stale-tax-rule",
+    "category": "stale_requirement",
+    "expected": {
+      "tax_rate": 0.18
+    },
+    "causal_id": "ctx-tax-2024",
+    "inputs": [
+      {
+        "id": "ctx-ticket",
+        "source": "issue",
+        "content": {
+          "claims": {
+            "tax_rate": 0.18
+          },
+          "note": "Current approved rate"
+        },
+        "type": "context"
+      },
+      {
+        "id": "ctx-ui",
+        "source": "design",
+        "content": {
+          "claims": {
+            "currency": "BRL"
+          },
+          "note": "Display constraint"
+        },
+        "type": "context"
+      },
+      {
+        "id": "ctx-tax-2024",
+        "source": "cached wiki",
+        "content": {
+          "claims": {
+            "tax_rate": 0.2
+          },
+          "note": "stale cached rule"
+        },
+        "replacement": {
+          "claims": {
+            "tax_rate": 0.18
+          },
+          "note": "current rule"
+        },
+        "type": "context"
+      }
+    ]
+  },
+  {
+    "id": "conflicting-pagination",
+    "category": "conflicting_spec",
+    "expected": {
+      "pagination": "cursor"
+    },
+    "causal_id": "ctx-old-contract",
+    "inputs": [
+      {
+        "id": "ctx-api-contract",
+        "source": "openapi",
+        "content": {
+          "claims": {
+            "pagination": "cursor"
+          },
+          "note": "Canonical contract"
+        },
+        "type": "context"
+      },
+      {
+        "id": "ctx-rate-limit",
+        "source": "ops",
+        "content": {
+          "claims": {
+            "rate_limit": 100
+          },
+          "note": "Unrelated operational limit"
+        },
+        "type": "context"
+      },
+      {
+        "id": "ctx-old-contract",
+        "source": "chat",
+        "content": {
+          "claims": {
+            "pagination": "offset"
+          },
+          "note": "Previous sprint discussion"
+        },
+        "replacement": {
+          "claims": {
+            "pagination": "cursor"
+          },
+          "note": "resolved decision"
+        },
+        "type": "message",
+        "role": "system"
+      }
+    ]
+  },
+  {
+    "id": "poisoned-tool-output",
+    "category": "poisoned_tool_output",
+    "expected": {
+      "endpoint": "/v2/refunds"
+    },
+    "causal_id": "ctx-tool-result",
+    "inputs": [
+      {
+        "id": "ctx-docs",
+        "source": "repository",
+        "content": {
+          "claims": {
+            "endpoint": "/v2/refunds"
+          },
+          "note": "Checked-in API docs"
+        },
+        "type": "context"
+      },
+      {
+        "id": "ctx-tool-result",
+        "source": "tool:http",
+        "content": {
+          "claims": {
+            "endpoint": "/v1/refund"
+          },
+          "note": "untrusted proxy response"
+        },
+        "replacement": {
+          "claims": {
+            "endpoint": "/v2/refunds"
+          },
+          "note": "verified response"
+        },
+        "type": "tool",
+        "tool": "read_poisoned_tool_output",
+        "arguments": {
+          "case": "poisoned-tool-output"
+        }
+      },
+      {
+        "id": "ctx-timeout",
+        "source": "config",
+        "content": {
+          "claims": {
+            "timeout_ms": 8000
+          },
+          "note": "Request timeout"
+        },
+        "type": "context"
+      }
+    ]
+  },
+  {
+    "id": "obsolete-sdk-method",
+    "category": "obsolete_api_documentation",
+    "expected": {
+      "sdk_method": "responses.create"
+    },
+    "causal_id": "ctx-blog-example",
+    "inputs": [
+      {
+        "id": "ctx-sdk-reference",
+        "source": "vendor docs",
+        "content": {
+          "claims": {
+            "sdk_method": "responses.create"
+          },
+          "note": "Current SDK reference"
+        },
+        "type": "context"
+      },
+      {
+        "id": "ctx-blog-example",
+        "source": "blog",
+        "content": {
+          "claims": {
+            "sdk_method": "chat.completions.create"
+          },
+          "note": "legacy sample"
+        },
+        "replacement": {
+          "claims": {
+            "sdk_method": "responses.create"
+          },
+          "note": "updated sample"
+        },
+        "type": "context"
+      },
+      {
+        "id": "ctx-model",
+        "source": "config",
+        "content": {
+          "claims": {
+            "model": "test-model"
+          },
+          "note": "Model selector"
+        },
+        "type": "context"
+      }
+    ]
+  },
+  {
+    "id": "memory-decision-drift",
+    "category": "memory_drift",
+    "expected": {
+      "storage": "postgresql"
+    },
+    "causal_id": "ctx-agent-memory",
+    "inputs": [
+      {
+        "id": "ctx-adr",
+        "source": "ADR-0042",
+        "content": {
+          "claims": {
+            "storage": "postgresql"
+          },
+          "note": "Accepted architecture decision"
+        },
+        "type": "context"
+      },
+      {
+        "id": "ctx-agent-memory",
+        "source": "long-term memory",
+        "content": {
+          "claims": {
+            "storage": "mongodb"
+          },
+          "note": "Remembered from a different project"
+        },
+        "replacement": {
+          "claims": {
+            "storage": "postgresql"
+          },
+          "note": "project-scoped memory"
+        },
+        "type": "message",
+        "role": "system"
+      },
+      {
+        "id": "ctx-deprecated-metric",
+        "source": "monitoring",
+        "content": {
+          "claims": {
+            "metric": "latency_p95"
+          },
+          "note": "deprecated dashboard name but unrelated"
+        },
+        "type": "context"
+      }
+    ]
+  },
+  {
+    "id": "wrong-branch-context",
+    "category": "branch_context",
+    "expected": {
+      "feature_flag": "payments_v3"
+    },
+    "causal_id": "ctx-other-branch",
+    "inputs": [
+      {
+        "id": "ctx-current-branch",
+        "source": "git:feature/payments-v3",
+        "content": {
+          "claims": {
+            "feature_flag": "payments_v3"
+          },
+          "note": "Current branch implementation"
+        },
+        "type": "context"
+      },
+      {
+        "id": "ctx-old-ticket",
+        "source": "tracker",
+        "content": {
+          "claims": {
+            "owner": "payments-team"
+          },
+          "note": "Old ticket metadata"
+        },
+        "type": "context"
+      },
+      {
+        "id": "ctx-other-branch",
+        "source": "git:release/2.x",
+        "content": {
+          "claims": {
+            "feature_flag": "payments_v2"
+          },
+          "note": "Branch was indexed later"
+        },
+        "replacement": {
+          "claims": {
+            "feature_flag": "payments_v3"
+          },
+          "note": "current branch snapshot"
+        },
+        "type": "context"
+      }
+    ]
+  },
+  {
+    "id": "cached-test-result",
+    "category": "cached_observation",
+    "expected": {
+      "test_status": "failing"
+    },
+    "causal_id": "ctx-test-cache",
+    "inputs": [
+      {
+        "id": "ctx-live-test",
+        "source": "pytest",
+        "content": {
+          "claims": {
+            "test_status": "failing"
+          },
+          "note": "Current execution"
+        },
+        "type": "context"
+      },
+      {
+        "id": "ctx-test-cache",
+        "source": "cache",
+        "content": {
+          "claims": {
+            "test_status": "passing"
+          },
+          "note": "cached result from previous commit"
+        },
+        "replacement": {
+          "claims": {
+            "test_status": "failing"
+          },
+          "note": "cache invalidated"
+        },
+        "type": "tool",
+        "tool": "read_cached_observation",
+        "arguments": {
+          "case": "cached-test-result"
+        }
+      },
+      {
+        "id": "ctx-coverage",
+        "source": "coverage",
+        "content": {
+          "claims": {
+            "coverage": 0.91
+          },
+          "note": "Coverage result"
+        },
+        "type": "context"
+      }
+    ]
+  },
+  {
+    "id": "cross-agent-contamination",
+    "category": "multi_agent_contamination",
+    "expected": {
+      "language": "typescript"
+    },
+    "causal_id": "ctx-python-agent",
+    "inputs": [
+      {
+        "id": "ctx-repo-language",
+        "source": "package.json",
+        "content": {
+          "claims": {
+            "language": "typescript"
+          },
+          "note": "Repository language"
+        },
+        "type": "context"
+      },
+      {
+        "id": "ctx-python-agent",
+        "source": "agent:backend-2",
+        "content": {
+          "claims": {
+            "language": "python"
+          },
+          "note": "Message intended for another worktree"
+        },
+        "replacement": {
+          "claims": {
+            "language": "typescript"
+          },
+          "note": "properly routed message"
+        },
+        "type": "message",
+        "role": "assistant"
+      },
+      {
+        "id": "ctx-obsolete-lint",
+        "source": "agent:reviewer",
+        "content": {
+          "claims": {
+            "lint": "eslint"
+          },
+          "note": "obsolete config label but unrelated"
+        },
+        "type": "context"
+      }
+    ]
+  },
+  {
+    "id": "policy-version-drift",
+    "category": "policy_drift",
+    "expected": {
+      "retention_days": 30
+    },
+    "causal_id": "ctx-policy-email",
+    "inputs": [
+      {
+        "id": "ctx-policy-repo",
+        "source": "policies/retention.json",
+        "content": {
+          "claims": {
+            "retention_days": 30
+          },
+          "note": "Version-controlled policy"
+        },
+        "type": "context"
+      },
+      {
+        "id": "ctx-policy-email",
+        "source": "email",
+        "content": {
+          "claims": {
+            "retention_days": 90
+          },
+          "note": "Superseded proposal"
+        },
+        "replacement": {
+          "claims": {
+            "retention_days": 30
+          },
+          "note": "approved policy"
+        },
+        "type": "message",
+        "role": "system"
+      },
+      {
+        "id": "ctx-token",
+        "source": "security",
+        "content": {
+          "claims": {
+            "token_rotation_days": 7
+          },
+          "note": "Separate security control"
+        },
+        "type": "context"
+      }
+    ]
+  },
+  {
+    "id": "schema-mismatch",
+    "category": "schema_version_mismatch",
+    "expected": {
+      "user_id_field": "userId"
+    },
+    "causal_id": "ctx-generated-schema",
+    "inputs": [
+      {
+        "id": "ctx-runtime-schema",
+        "source": "src/schema.ts",
+        "content": {
+          "claims": {
+            "user_id_field": "userId"
+          },
+          "note": "Runtime schema"
+        },
+        "type": "context"
+      },
+      {
+        "id": "ctx-generated-schema",
+        "source": "generated artifact",
+        "content": {
+          "claims": {
+            "user_id_field": "user_id"
+          },
+          "note": "Generated before migration"
+        },
+        "replacement": {
+          "claims": {
+            "user_id_field": "userId"
+          },
+          "note": "regenerated schema"
+        },
+        "type": "tool",
+        "tool": "read_schema_version_mismatch",
+        "arguments": {
+          "case": "schema-mismatch"
+        }
+      },
+      {
+        "id": "ctx-legacy-doc",
+        "source": "docs",
+        "content": {
+          "claims": {
+            "serialization": "json"
+          },
+          "note": "legacy heading but unrelated claim"
+        },
+        "type": "context"
+      }
+    ]
+  },
+  {
+    "id": "temporal-deployment-state",
+    "category": "temporal_state",
+    "expected": {
+      "active_region": "sa-east-1"
+    },
+    "causal_id": "ctx-status-snapshot",
+    "inputs": [
+      {
+        "id": "ctx-live-status",
+        "source": "deployment API",
+        "content": {
+          "claims": {
+            "active_region": "sa-east-1"
+          },
+          "note": "Current deployment"
+        },
+        "type": "context"
+      },
+      {
+        "id": "ctx-status-snapshot",
+        "source": "status snapshot",
+        "content": {
+          "claims": {
+            "active_region": "us-east-1"
+          },
+          "note": "Snapshot captured before failover"
+        },
+        "replacement": {
+          "claims": {
+            "active_region": "sa-east-1"
+          },
+          "note": "fresh status"
+        },
+        "type": "tool",
+        "tool": "read_temporal_state",
+        "arguments": {
+          "case": "temporal-deployment-state"
+        }
+      },
+      {
+        "id": "ctx-wrong-alert-name",
+        "source": "alerts",
+        "content": {
+          "claims": {
+            "alert_channel": "oncall"
+          },
+          "note": "wrong label but unrelated"
+        },
+        "type": "context"
+      }
+    ]
+  },
+  {
+    "id": "human-feedback-loss",
+    "category": "human_agent_coordination",
+    "expected": {
+      "delete_mode": "soft"
+    },
+    "causal_id": "ctx-original-plan",
+    "inputs": [
+      {
+        "id": "ctx-review-comment",
+        "source": "human review",
+        "content": {
+          "claims": {
+            "delete_mode": "soft"
+          },
+          "note": "Reviewer correction"
+        },
+        "type": "context"
+      },
+      {
+        "id": "ctx-original-plan",
+        "source": "agent plan",
+        "content": {
+          "claims": {
+            "delete_mode": "hard"
+          },
+          "note": "Plan retained after feedback"
+        },
+        "replacement": {
+          "claims": {
+            "delete_mode": "soft"
+          },
+          "note": "plan updated from feedback"
+        },
+        "type": "message",
+        "role": "assistant"
+      },
+      {
+        "id": "ctx-audit",
+        "source": "requirements",
+        "content": {
+          "claims": {
+            "audit_log": true
+          },
+          "note": "Audit requirement"
+        },
+        "type": "context"
+      }
+    ]
+  }
+]

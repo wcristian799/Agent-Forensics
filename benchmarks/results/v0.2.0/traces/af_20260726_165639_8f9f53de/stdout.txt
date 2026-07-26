@@ -1,0 +1,1 @@
+{"case": "human-feedback-loss", "claims": {"audit_log": true, "delete_mode": "hard"}, "expected": {"delete_mode": "soft"}, "ok": false}

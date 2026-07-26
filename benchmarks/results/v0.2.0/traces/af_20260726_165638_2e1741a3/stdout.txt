@@ -1,0 +1,1 @@
+{"case": "temporal-deployment-state", "claims": {"active_region": "us-east-1", "alert_channel": "oncall"}, "expected": {"active_region": "sa-east-1"}, "ok": false}

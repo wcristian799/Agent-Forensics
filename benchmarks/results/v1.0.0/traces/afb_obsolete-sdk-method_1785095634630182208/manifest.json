@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python3",
+    "runner.py"
+  ],
+  "created_at": "2026-07-26T19:53:54.630184+00:00",
+  "cwd": "/tmp/af-bench-obsolete-sdk-method-4p5yf2uw",
+  "duration_ms": 0,
+  "exit_code": 1,
+  "metadata": {
+    "benchmark": {
+      "case_id": "obsolete-sdk-method",
+      "suite": "AgentFailBench",
+      "synthetic": true
+    },
+    "diagnosis": {
+      "command": [
+        "python3",
+        "runner.py"
+      ],
+      "context_env": "AF_CONTEXT_JSON",
+      "evaluator": "claims",
+      "event_env": "AF_INTERVENTION_JSON",
+      "expected_claims": {
+        "sdk_method": "responses.create"
+      },
+      "success_exit_code": 0
+    }
+  },
+  "name": "benchmark:obsolete-sdk-method",
+  "schema_version": "2.0",
+  "status": "failed",
+  "stderr_sha256": null,
+  "stdout_sha256": null,
+  "trace_id": "afb_obsolete-sdk-method_1785095634630182208",
+  "workspace_archived": true
+}

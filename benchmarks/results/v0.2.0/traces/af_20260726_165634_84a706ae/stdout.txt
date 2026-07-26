@@ -1,0 +1,1 @@
+{"case": "cross-agent-contamination", "claims": {"language": "python", "lint": "eslint"}, "expected": {"language": "typescript"}, "ok": false}

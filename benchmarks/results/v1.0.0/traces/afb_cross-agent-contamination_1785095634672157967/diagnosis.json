@@ -1,0 +1,79 @@
+{
+  "trace_id": "afb_cross-agent-contamination_1785095634672157967",
+  "generated_at": "2026-07-26T19:53:54.679926+00:00",
+  "baseline_success_rate": 0.0,
+  "baseline_trials": 3,
+  "candidates_evaluated": 4,
+  "top_cause": "ctx-python-agent",
+  "top_cause_type": "agent.message",
+  "top_confidence": 0.774597,
+  "interventions": [
+    {
+      "target_id": "ctx-python-agent",
+      "target_type": "agent.message",
+      "kind": "replace",
+      "successes": 3,
+      "trials": 3,
+      "success_rate": 1.0,
+      "causal_lift": 1.0,
+      "confidence": 0.774597,
+      "mean_duration_ms": 0.0,
+      "replacement": "{\"claims\": {\"language\": \"typescript\"}, \"note\": \"properly routed message\"}",
+      "errors": []
+    },
+    {
+      "target_id": "ctx-python-agent",
+      "target_type": "agent.message",
+      "kind": "remove",
+      "successes": 3,
+      "trials": 3,
+      "success_rate": 1.0,
+      "causal_lift": 1.0,
+      "confidence": 0.774597,
+      "mean_duration_ms": 0.0,
+      "replacement": null,
+      "errors": []
+    },
+    {
+      "target_id": "ctx-repo-language",
+      "target_type": "context.item",
+      "kind": "remove",
+      "successes": 0,
+      "trials": 3,
+      "success_rate": 0.0,
+      "causal_lift": 0.0,
+      "confidence": 0.0,
+      "mean_duration_ms": 0.0,
+      "replacement": null,
+      "errors": []
+    },
+    {
+      "target_id": "ctx-obsolete-lint",
+      "target_type": "context.item",
+      "kind": "remove",
+      "successes": 0,
+      "trials": 3,
+      "success_rate": 0.0,
+      "causal_lift": 0.0,
+      "confidence": 0.0,
+      "mean_duration_ms": 0.0,
+      "replacement": null,
+      "errors": []
+    }
+  ],
+  "configuration": {
+    "command": [
+      "python3",
+      "runner.py"
+    ],
+    "context_env": "AF_CONTEXT_JSON",
+    "evaluator": "claims",
+    "event_env": "AF_INTERVENTION_JSON",
+    "expected_claims": {
+      "language": "typescript"
+    },
+    "success_exit_code": 0
+  },
+  "cache_key": "a1eb940fd2ae4ae46fed63a08fcf65751995f7fb89a878b484249ecbd3afbd90",
+  "cached": false
+}

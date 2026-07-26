@@ -1,0 +1,1 @@
+{"case": "obsolete-sdk-method", "claims": {"model": "test-model", "sdk_method": "chat.completions.create"}, "expected": {"sdk_method": "responses.create"}, "ok": false}

@@ -1,0 +1,79 @@
+{
+  "trace_id": "afb_policy-version-drift_1785095634682350976",
+  "generated_at": "2026-07-26T19:53:54.690588+00:00",
+  "baseline_success_rate": 0.0,
+  "baseline_trials": 3,
+  "candidates_evaluated": 4,
+  "top_cause": "ctx-policy-email",
+  "top_cause_type": "agent.message",
+  "top_confidence": 0.774597,
+  "interventions": [
+    {
+      "target_id": "ctx-policy-email",
+      "target_type": "agent.message",
+      "kind": "replace",
+      "successes": 3,
+      "trials": 3,
+      "success_rate": 1.0,
+      "causal_lift": 1.0,
+      "confidence": 0.774597,
+      "mean_duration_ms": 0.0,
+      "replacement": "{\"claims\": {\"retention_days\": 30}, \"note\": \"approved policy\"}",
+      "errors": []
+    },
+    {
+      "target_id": "ctx-policy-email",
+      "target_type": "agent.message",
+      "kind": "remove",
+      "successes": 3,
+      "trials": 3,
+      "success_rate": 1.0,
+      "causal_lift": 1.0,
+      "confidence": 0.774597,
+      "mean_duration_ms": 0.0,
+      "replacement": null,
+      "errors": []
+    },
+    {
+      "target_id": "ctx-token",
+      "target_type": "context.item",
+      "kind": "remove",
+      "successes": 0,
+      "trials": 3,
+      "success_rate": 0.0,
+      "causal_lift": 0.0,
+      "confidence": 0.0,
+      "mean_duration_ms": 0.0,
+      "replacement": null,
+      "errors": []
+    },
+    {
+      "target_id": "ctx-policy-repo",
+      "target_type": "context.item",
+      "kind": "remove",
+      "successes": 0,
+      "trials": 3,
+      "success_rate": 0.0,
+      "causal_lift": 0.0,
+      "confidence": 0.0,
+      "mean_duration_ms": 0.0,
+      "replacement": null,
+      "errors": []
+    }
+  ],
+  "configuration": {
+    "command": [
+      "python3",
+      "runner.py"
+    ],
+    "context_env": "AF_CONTEXT_JSON",
+    "evaluator": "claims",
+    "event_env": "AF_INTERVENTION_JSON",
+    "expected_claims": {
+      "retention_days": 30
+    },
+    "success_exit_code": 0
+  },
+  "cache_key": "3ba5da5f9038be7bdb51f278753a1a474e77163b76e50ec77a5c697cb1261a3a",
+  "cached": false
+}

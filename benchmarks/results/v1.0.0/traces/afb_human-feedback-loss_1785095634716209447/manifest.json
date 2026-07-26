@@ -1,0 +1,37 @@
+{
+  "command": [
+    "python3",
+    "runner.py"
+  ],
+  "created_at": "2026-07-26T19:53:54.716212+00:00",
+  "cwd": "/tmp/af-bench-human-feedback-loss-1fyo0fnx",
+  "duration_ms": 0,
+  "exit_code": 1,
+  "metadata": {
+    "benchmark": {
+      "case_id": "human-feedback-loss",
+      "suite": "AgentFailBench",
+      "synthetic": true
+    },
+    "diagnosis": {
+      "command": [
+        "python3",
+        "runner.py"
+      ],
+      "context_env": "AF_CONTEXT_JSON",
+      "evaluator": "claims",
+      "event_env": "AF_INTERVENTION_JSON",
+      "expected_claims": {
+        "delete_mode": "soft"
+      },
+      "success_exit_code": 0
+    }
+  },
+  "name": "benchmark:human-feedback-loss",
+  "schema_version": "2.0",
+  "status": "failed",
+  "stderr_sha256": null,
+  "stdout_sha256": null,
+  "trace_id": "afb_human-feedback-loss_1785095634716209447",
+  "workspace_archived": true
+}

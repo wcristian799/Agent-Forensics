@@ -1,0 +1,1 @@
+{"case": "schema-mismatch", "claims": {"serialization": "json", "user_id_field": "user_id"}, "expected": {"user_id_field": "userId"}, "ok": false}

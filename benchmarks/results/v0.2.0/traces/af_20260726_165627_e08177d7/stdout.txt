@@ -1,0 +1,1 @@
+{"case": "stale-tax-rule", "claims": {"currency": "BRL", "tax_rate": 0.2}, "expected": {"tax_rate": 0.18}, "ok": false}

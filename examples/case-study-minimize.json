@@ -1,0 +1,17 @@
+{
+  "trace_id": "af_20260726_195504_d02a7cfb",
+  "generated_at": "2026-07-26T19:55:14.837343+00:00",
+  "original_inputs": 4,
+  "minimal_inputs": 1,
+  "reduction_ratio": 0.75,
+  "evaluations": 4,
+  "trials": 1,
+  "max_success_rate": 0.0,
+  "selected": [
+    {
+      "target_id": "ctx-stale-api-cache",
+      "event_type": "context.item",
+      "event_id": "dc0f72c9dbc74ee19a69de7ed5e3ab3b"
+    }
+  ]
+}
