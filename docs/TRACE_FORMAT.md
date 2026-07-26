@@ -1,6 +1,6 @@
 # Stable Trace Format 2.0
 
-Agent Forensics 1.0 writes trace schema `2.0`. Preview schema `1.1` remains readable.
+Agent Forensics 1.x writes trace schema `2.0`. Preview schema `1.1` remains readable.
 
 ## Directory
 

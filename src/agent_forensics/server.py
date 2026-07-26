@@ -13,10 +13,12 @@ from urllib.parse import unquote, urlparse
 
 from .diagnosis import diagnose_trace
 from .integrity import verify_integrity
+from .integrations import integration_status
 from .replay import replay_trace
 from .schema import validate_trace
 from .security import append_audit_event
 from .storage import TraceBundle
+from .version import __version__
 from .webapp import render_trace_html, trace_payload
 
 LOOPBACK_HOSTS = {"127.0.0.1", "localhost", "::1"}
@@ -68,7 +70,7 @@ def handler_factory(config: ServerConfig):
     audit_lock = threading.Lock()
 
     class Handler(BaseHTTPRequestHandler):
-        server_version = "AgentForensics/1.0"
+        server_version = f"AgentForensics/{__version__}"
 
         def do_GET(self) -> None:  # noqa: N802
             if not self._authorized():
@@ -79,10 +81,13 @@ def handler_factory(config: ServerConfig):
                     self._html(render_dashboard(config.store))
                     return
                 if parts == ["api", "v1", "health"]:
-                    self._json({"status": "ok", "version": "1.0.0", "execution_enabled": config.allow_execution})
+                    self._json({"status": "ok", "version": __version__, "execution_enabled": config.allow_execution})
                     return
                 if parts == ["api", "v1", "metrics"]:
                     self._json(store_metrics(config.store))
+                    return
+                if parts == ["api", "v1", "integrations"]:
+                    self._json({"integrations": [item.to_dict() for item in integration_status()]})
                     return
                 if parts == ["api", "v1", "openapi.json"]:
                     self._json(openapi_document())
@@ -276,19 +281,41 @@ def store_metrics(store: str | Path) -> dict[str, Any]:
 
 
 def openapi_document() -> dict[str, Any]:
+    trace_parameter = {
+        "name": "trace_id",
+        "in": "path",
+        "required": True,
+        "schema": {"type": "string"},
+    }
+    secured = [{"bearerAuth": []}]
     return {
         "openapi": "3.1.0",
-        "info": {"title": "Agent Forensics API", "version": "1.0.0", "description": "Trace inventory, replay and causal diagnosis API."},
-        "paths": {
-            "/api/v1/health": {"get": {"summary": "Health check"}},
-            "/api/v1/metrics": {"get": {"summary": "Store metrics"}},
-            "/api/v1/traces": {"get": {"summary": "List traces"}},
-            "/api/v1/traces/{trace_id}": {"get": {"summary": "Trace detail"}},
-            "/api/v1/traces/{trace_id}/events": {"get": {"summary": "Trace events"}},
-            "/api/v1/traces/{trace_id}/replay": {"post": {"summary": "Replay trace"}},
-            "/api/v1/traces/{trace_id}/diagnose": {"post": {"summary": "Diagnose trace"}},
+        "info": {
+            "title": "Agent Forensics API",
+            "version": __version__,
+            "description": "Read-only trace inventory plus opt-in deterministic replay and causal diagnosis.",
         },
-        "components": {"securitySchemes": {"bearerAuth": {"type": "http", "scheme": "bearer"}}},
+        "security": secured,
+        "paths": {
+            "/api/v1/health": {"get": {"summary": "Health and package version"}},
+            "/api/v1/metrics": {"get": {"summary": "Aggregate trace-store metrics"}},
+            "/api/v1/integrations": {"get": {"summary": "Local integration readiness matrix"}},
+            "/api/v1/openapi.json": {"get": {"summary": "This OpenAPI document"}},
+            "/api/v1/traces": {"get": {"summary": "List traces"}},
+            "/api/v1/traces/{trace_id}": {"get": {"summary": "Trace manifest, graph and diagnosis", "parameters": [trace_parameter]}},
+            "/api/v1/traces/{trace_id}/events": {"get": {"summary": "Trace events", "parameters": [trace_parameter]}},
+            "/api/v1/traces/{trace_id}/validate": {"get": {"summary": "Validate stable trace schema", "parameters": [trace_parameter]}},
+            "/api/v1/traces/{trace_id}/integrity": {"get": {"summary": "Verify artifact hashes", "parameters": [trace_parameter]}},
+            "/api/v1/traces/{trace_id}/artifacts/{name}": {"get": {"summary": "Download one trace artifact", "parameters": [trace_parameter, {"name": "name", "in": "path", "required": True, "schema": {"type": "string"}}]}},
+            "/api/v1/traces/{trace_id}/replay": {"post": {"summary": "Replay trace; server must enable execution", "parameters": [trace_parameter]}},
+            "/api/v1/traces/{trace_id}/diagnose": {"post": {"summary": "Run counterfactual diagnosis; server must enable execution", "parameters": [trace_parameter]}},
+        },
+        "components": {
+            "securitySchemes": {"bearerAuth": {"type": "http", "scheme": "bearer"}},
+            "schemas": {
+                "Error": {"type": "object", "properties": {"error": {"type": "string"}}, "required": ["error"]},
+            },
+        },
     }
 
 
@@ -297,7 +324,7 @@ def render_dashboard(store: str | Path) -> str:
     metrics = json.dumps(store_metrics(store), ensure_ascii=False)
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent Forensics Dashboard</title>
 <style>:root{{--bg:#07111f;--panel:#0d1b2a;--text:#e8f0f8;--muted:#8da4b8;--cyan:#54d6c8;--line:#27455f;--good:#74e39a;--bad:#ff6b7a}}*{{box-sizing:border-box}}body{{margin:0;background:linear-gradient(135deg,#07111f,#0b132b);color:var(--text);font:14px system-ui,sans-serif}}header{{padding:34px 28px 20px;max-width:1180px;margin:auto}}h1{{font-size:36px;margin:0}}p{{color:var(--muted)}}main{{max-width:1180px;margin:auto;padding:0 28px 48px}}.cards{{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:10px 0 24px}}.card{{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}}.card b{{font-size:26px;display:block;color:var(--cyan)}}table{{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}}th,td{{padding:13px;text-align:left;border-bottom:1px solid var(--line)}}th{{color:var(--muted)}}a{{color:var(--cyan);text-decoration:none}}.passed{{color:var(--good)}}.failed{{color:var(--bad)}}code{{font-family:ui-monospace,monospace}}@media(max-width:800px){{.cards{{grid-template-columns:repeat(2,1fr)}}}}</style></head>
-<body><header><h1>Agent Forensics 1.0</h1><p>Trace inventory, deterministic replay and counterfactual diagnosis · <a href="/api/v1/openapi.json">OpenAPI</a></p></header><main><div class="cards" id="cards"></div><table><thead><tr><th>Trace</th><th>Status</th><th>Created</th><th>Events</th><th>Duration</th></tr></thead><tbody id="rows"></tbody></table></main>
+<body><header><h1>Agent Forensics {__version__}</h1><p>Trace inventory, deterministic replay and counterfactual diagnosis · <a href="/api/v1/openapi.json">OpenAPI</a></p></header><main><div class="cards" id="cards"></div><table><thead><tr><th>Trace</th><th>Status</th><th>Created</th><th>Events</th><th>Duration</th></tr></thead><tbody id="rows"></tbody></table></main>
 <script id="data" type="application/json">{data}</script><script id="metrics" type="application/json">{metrics}</script><script>const rows=JSON.parse(document.getElementById('data').textContent),m=JSON.parse(document.getElementById('metrics').textContent);document.getElementById('cards').innerHTML=[['Traces',m.traces],['Passed',m.passed],['Failed',m.failed],['Diagnosed',m.diagnosed],['Events',m.events]].map(x=>`<div class="card"><span>${{x[0]}}</span><b>${{x[1]}}</b></div>`).join('');document.getElementById('rows').innerHTML=rows.map(t=>`<tr><td><a href="/traces/${{encodeURIComponent(t.trace_id)}}"><code>${{t.trace_id}}</code></a><br><small>${{t.name}}</small></td><td class="${{t.status}}">${{t.status}}</td><td>${{t.created_at}}</td><td>${{t.event_count}}</td><td>${{t.duration_ms||0}} ms</td></tr>`).join('')||'<tr><td colspan="5">No traces found.</td></tr>';</script></body></html>'''
 
 

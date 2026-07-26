@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
+import shutil
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping
@@ -9,6 +11,7 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 from .storage import TraceBundle
+from .version import __version__
 
 
 @dataclass(slots=True)
@@ -20,6 +23,65 @@ class IntegrationResponse:
 
     def to_dict(self) -> dict[str, Any]:
         return {"provider": self.provider, "status": self.status, "url": self.url, "response": self.response}
+
+
+@dataclass(slots=True)
+class IntegrationCheck:
+    name: str
+    category: str
+    available: bool
+    configured: bool
+    detail: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "name": self.name,
+            "category": self.category,
+            "available": self.available,
+            "configured": self.configured,
+            "detail": self.detail,
+        }
+
+
+def integration_status(environ: Mapping[str, str] | None = None) -> list[IntegrationCheck]:
+    """Return a no-network readiness matrix for supported integrations.
+
+    ``available`` means the local runtime has the required package or executable.
+    ``configured`` means the usual credential/endpoint variable is present.  The
+    command deliberately performs no remote request, so it is safe in CI.
+    """
+    env = dict(os.environ if environ is None else environ)
+
+    def module(*names: str) -> bool:
+        for name in names:
+            try:
+                if importlib.util.find_spec(name) is not None:
+                    return True
+            except (ImportError, AttributeError, ValueError):
+                continue
+        return False
+
+    def configured(*keys: str) -> bool:
+        return any(bool(env.get(key)) for key in keys)
+
+    checks = [
+        IntegrationCheck("LangGraph", "agent-framework", True, module("langgraph"), "duck-typed callback adapter; framework package is optional"),
+        IntegrationCheck("AG2 / AutoGen", "agent-framework", True, module("autogen", "ag2"), "message/tool adapter; framework package is optional"),
+        IntegrationCheck("CrewAI", "agent-framework", True, module("crewai"), "task lifecycle adapter; framework package is optional"),
+        IntegrationCheck("OpenAI Agents SDK", "agent-framework", True, module("agents"), "agent/tool lifecycle adapter; framework package is optional"),
+        IntegrationCheck("MCP", "agent-framework", True, module("mcp"), "tool discovery/call adapter; framework package is optional"),
+        IntegrationCheck("GitHub", "notification", True, configured("GITHUB_TOKEN"), "GITHUB_TOKEN for issues and comments"),
+        IntegrationCheck("GitLab", "notification", True, configured("GITLAB_TOKEN"), "GITLAB_TOKEN for issue notes"),
+        IntegrationCheck("Slack", "notification", True, configured("SLACK_WEBHOOK_URL"), "SLACK_WEBHOOK_URL for incoming webhooks"),
+        IntegrationCheck("Generic webhook", "notification", True, True, "URL and optional headers are passed per command"),
+        IntegrationCheck("OpenTelemetry OTLP/HTTP", "telemetry", True, configured("OTEL_EXPORTER_OTLP_ENDPOINT", "AF_OTLP_ENDPOINT"), "endpoint is optional; JSON export works offline"),
+        IntegrationCheck("S3 / MinIO", "storage", module("boto3"), configured("AWS_ACCESS_KEY_ID", "AWS_PROFILE", "AF_S3_ENDPOINT_URL"), "install agent-forensics[s3]"),
+        IntegrationCheck("PostgreSQL", "storage", module("psycopg"), configured("AF_DATABASE_URL"), "install agent-forensics[postgres]"),
+        IntegrationCheck("AES-GCM", "security", module("cryptography"), configured("AF_PASSPHRASE"), "install agent-forensics[crypto]"),
+        IntegrationCheck("Docker replay", "sandbox", shutil.which("docker") is not None, True, "optional hardened replay sandbox"),
+        IntegrationCheck("Git checkpoints", "checkpoint", shutil.which("git") is not None, True, "optional full-history checkpoint mode"),
+    ]
+    return checks
 
 
 def diagnosis_markdown(trace: str | Path) -> str:
@@ -101,7 +163,7 @@ def write_ci_summary(trace: str | Path, output: str | Path | None = None) -> Pat
 
 def _json_request(provider: str, url: str, payload: dict[str, Any], headers: dict[str, str]) -> IntegrationResponse:
     data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-    request = Request(url, data=data, method="POST", headers={"Content-Type": "application/json", "User-Agent": "agent-forensics/1.0", **headers})
+    request = Request(url, data=data, method="POST", headers={"Content-Type": "application/json", "User-Agent": f"agent-forensics/{__version__}", **headers})
     with urlopen(request, timeout=30) as response:
         raw = response.read()
         try:

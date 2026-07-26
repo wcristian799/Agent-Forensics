@@ -1,4 +1,4 @@
-# Agent Forensics 1.0
+# Agent Forensics 1.1
 
 **Causal debugging, deterministic replay and observability for software-engineering agents.**
 
@@ -8,7 +8,7 @@ The complete Portuguese README is available in [`README.md`](README.md). This En
 
 Agent Forensics records a failing agent execution, freezes workspace/network evidence, replays it, and runs counterfactual interventions over context items, messages and tool results. It ranks interventions by observed success lift instead of asking another LLM to speculate from logs.
 
-## 1.0 feature set
+## 1.1 feature set
 
 - context/message/tool-result removal and replacement;
 - repeated parallel trials, diagnosis cache and `ddmin`;
@@ -43,6 +43,9 @@ pip install '.[crypto]'
 ## Five-minute workflow
 
 ```bash
+af demo
+
+# Or instrument your own command
 af record --cwd examples --store examples/.af/traces \
   --diagnosis-config examples/diagnosis.json -- python3 demo_agent.py
 
@@ -54,13 +57,21 @@ af server --store examples/.af/traces
 
 ## Verified release results
 
-- 59 automated tests passing;
+- 63 automated tests passing;
 - 77% statement coverage;
 - AgentFailBench: 12/12 counterfactual top-1 versus 6/12 log heuristic;
 - 12 controlled cases, 48 interventions and 180 trial executions;
-- clean-wheel install and record/replay/pack/unpack smoke test.
+- clean-wheel install, built-in real-subprocess demo, integration readiness matrix and record/replay/pack/unpack smoke tests.
 
 The benchmark is synthetic and controlled; it does not claim universal 100% production accuracy.
+
+Release checks are split so subprocess replay, coverage, and clean-wheel validation run independently:
+
+```bash
+./scripts/runtime_smoke.sh
+./scripts/verify_release.sh
+./scripts/wheel_smoke.sh
+```
 
 For SDK, integrations, security, API and detailed examples, see the complete [`README.md`](README.md) and [`docs/`](docs/).
 

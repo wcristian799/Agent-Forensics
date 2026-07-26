@@ -11,11 +11,12 @@ from .backends import push_trace
 from .benchmark import default_cases_path, run_benchmark
 from .checkpoint import create_checkpoint, restore_checkpoint
 from .corpus import evaluate_trace_corpus, fetch_swebench_rows, import_swebench, validate_corpus
+from .demo import run_demo
 from .diagnosis import diagnose_trace
 from .doctor import run_doctor
 from .exporters import export_causal_graph, export_otel, export_trace_json
 from .integrity import verify_integrity, write_integrity_manifest
-from .integrations import github_notify, gitlab_notify, slack_notify, webhook_notify, write_ci_summary
+from .integrations import github_notify, gitlab_notify, integration_status, slack_notify, webhook_notify, write_ci_summary
 from .minimize import minimize_failure
 from .portability import pack_trace, unpack_trace
 from .performance import cache_stats, prune_cache
@@ -87,6 +88,13 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark.add_argument("--limit", type=int)
     benchmark.add_argument("--workers", type=int, default=1)
     benchmark.add_argument("--json", action="store_true")
+
+    demo = sub.add_parser("demo", help="Run a self-contained record, replay, diagnose and ddmin case study")
+    demo.add_argument("--output", type=Path, default=Path(".af/demo"))
+    demo.add_argument("--trials", type=int, default=3)
+    demo.add_argument("--workers", type=int, default=4)
+    demo.add_argument("--keep-workspace", action="store_true")
+    demo.add_argument("--json", action="store_true")
 
     proxy = sub.add_parser("proxy", help="Record or replay deterministic HTTP responses")
     proxy.add_argument("--listen", default="127.0.0.1:8787")
@@ -186,6 +194,8 @@ def build_parser() -> argparse.ArgumentParser:
     wh.add_argument("trace", type=Path); wh.add_argument("--url", required=True); wh.add_argument("--header", action="append", default=[])
     ci = integrations_sub.add_parser("ci-summary")
     ci.add_argument("trace", type=Path); ci.add_argument("--output", type=Path)
+    integration_status_parser = integrations_sub.add_parser("status", help="Show local availability and configuration of every integration")
+    integration_status_parser.add_argument("--json", action="store_true")
 
     security = sub.add_parser("security", help="Encrypt, sign, verify audit logs and apply trace-retention policies")
     security_sub = security.add_subparsers(dest="security_action", required=True)
@@ -319,6 +329,26 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"Report: {args.output.resolve() / 'report.md'}")
             return 0 if report.causal_top1_accuracy == 1.0 else 4
 
+        if args.subcommand == "demo":
+            report = run_demo(output=args.output, trials=args.trials, workers=args.workers, keep_workspace=args.keep_workspace)
+            if args.json:
+                print(json.dumps(report.to_dict(), indent=2, ensure_ascii=False))
+            else:
+                print(f"Trace: {report.trace}")
+                print(f"Original exit: {report.original_exit_code}; exact replay: {report.replay_exit_match and report.replay_stdout_match}")
+                print(f"Top cause: {report.top_cause} [{report.top_cause_type}]")
+                print(f"Success: {report.baseline_success_rate:.1%} -> {report.best_success_rate:.1%} (lift {report.causal_lift:+.1%})")
+                print(f"ddmin: {report.original_inputs} -> {report.minimal_inputs} inputs ({report.reduction_ratio:.1%} removed)")
+                print(f"Report: {(args.output / 'demo-report.json').resolve()}")
+            valid = (
+                report.original_exit_code != 0
+                and report.replay_exit_match
+                and report.replay_stdout_match
+                and report.top_cause == "ctx-stale-api-cache"
+                and report.best_success_rate == 1.0
+            )
+            return 0 if valid else 7
+
         if args.subcommand == "proxy":
             serve_proxy(args.listen, args.upstream, args.store, mode=args.mode, cassette_path=args.cassette)
             return 0
@@ -390,6 +420,17 @@ def main(argv: list[str] | None = None) -> int:
             return 0
 
         if args.subcommand == "integrations":
+            if args.integration_action == "status":
+                checks = integration_status()
+                value = {"integrations": [item.to_dict() for item in checks]}
+                if args.json:
+                    print(json.dumps(value, indent=2, ensure_ascii=False))
+                else:
+                    for item in checks:
+                        availability = "available" if item.available else "missing"
+                        configuration = "configured" if item.configured else "not configured"
+                        print(f"{item.category:15} {item.name:24} {availability:9} {configuration:14} {item.detail}")
+                return 0
             if args.integration_action == "github":
                 result = github_notify(args.trace, repo=args.repo, token=args.token, issue=args.issue, title=args.title, api_url=args.api_url)
                 print(json.dumps(result.to_dict(), indent=2, ensure_ascii=False))

@@ -1,0 +1,19 @@
+{
+  "release": "1.1.0",
+  "scenario": "stale API cache overrides the checked-in refund contract",
+  "command": "af demo --trials 3 --workers 4",
+  "original_exit_code": 1,
+  "replay_exit_code": 1,
+  "replay_exit_match": true,
+  "replay_stdout_match": true,
+  "top_cause": "ctx-stale-api-cache",
+  "top_cause_type": "context.item",
+  "baseline_success_rate": 0.0,
+  "best_success_rate": 1.0,
+  "causal_lift": 1.0,
+  "confidence": 0.774597,
+  "minimal_inputs": 1,
+  "original_inputs": 4,
+  "reduction_ratio": 0.75,
+  "note": "The command executes a real Python subprocess. This is a deterministic demonstration, not a universal production-accuracy claim."
+}

@@ -19,7 +19,7 @@ class ServerTests(unittest.TestCase):
             store = Path(temp) / "traces"
             bundle = record_command(["python3", "run.py"], cwd=root, store=store)
             self.assertEqual(list_traces(store)[0]["trace_id"], bundle.load_manifest().trace_id)
-            self.assertIn("Agent Forensics 1.0", render_dashboard(store))
+            self.assertIn("Agent Forensics 1.1", render_dashboard(store))
 
             config = ServerConfig(store=store, token="secret", allow_execution=False, audit_log=store / "audit.jsonl")
             server = ThreadingHTTPServer(("127.0.0.1", 0), handler_factory(config))
@@ -33,6 +33,11 @@ class ServerTests(unittest.TestCase):
                 with urllib.request.urlopen(request, timeout=5) as response:
                     value = json.loads(response.read())
                 self.assertEqual(value["traces"][0]["trace_id"], bundle.load_manifest().trace_id)
+
+                request = urllib.request.Request(base + "/api/v1/integrations", headers={"Authorization": "Bearer secret"})
+                with urllib.request.urlopen(request, timeout=5) as response:
+                    integrations = json.loads(response.read())["integrations"]
+                self.assertTrue(any(item["name"] == "GitHub" for item in integrations))
 
                 body = b"{}"
                 request = urllib.request.Request(

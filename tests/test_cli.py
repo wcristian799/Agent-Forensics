@@ -14,6 +14,8 @@ class CliTests(unittest.TestCase):
             "pack": ["pack", "/tmp/trace", "--output", "/tmp/x.aftrace"],
             "unpack": ["unpack", "/tmp/x.aftrace"],
             "sdk": ["sdk", "adapters"],
+            "demo": ["demo", "--trials", "1"],
+            "integrations": ["integrations", "status"],
         }
         for expected, argv in commands.items():
             with self.subTest(command=expected):

@@ -2,8 +2,9 @@
 
 from .adapters import BaseAdapter, get_adapter
 from .checkpoint import create_checkpoint, restore_checkpoint
+from .demo import run_demo
 from .diagnosis import diagnose_trace
-from .integrations import diagnosis_markdown
+from .integrations import diagnosis_markdown, integration_status
 from .minimize import minimize_failure
 from .models import Event, TraceManifest
 from .portability import pack_trace, unpack_trace
@@ -16,5 +17,5 @@ __all__ = [
     "Event", "TraceManifest", "record_command", "replay_trace", "diagnose_trace", "minimize_failure",
     "create_checkpoint", "restore_checkpoint", "pack_trace", "unpack_trace", "BaseAdapter", "get_adapter",
     "context_item", "message", "tool_call", "decision", "span", "instrument_tool", "instrument_agent",
-    "diagnosis_markdown", "__version__",
+    "diagnosis_markdown", "integration_status", "run_demo", "__version__",
 ]

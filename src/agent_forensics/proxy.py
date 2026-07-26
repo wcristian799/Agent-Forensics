@@ -14,6 +14,8 @@ from .models import Event, TraceManifest, utc_now
 from .redaction import redact_mapping, redact_text, redact_url
 from .storage import TraceBundle
 
+MAX_REQUEST_BODY = 32 * 1024 * 1024
+
 HOP_BY_HOP = {
     "connection",
     "keep-alive",
@@ -75,8 +77,21 @@ def _handler_factory(upstream: str | None, store: Path, mode: str, cassette: Cas
         def do_DELETE(self) -> None:  # noqa: N802
             self._forward()
 
-        def _forward(self) -> None:
-            length = int(self.headers.get("content-length", "0") or 0)
+        def do_HEAD(self) -> None:  # noqa: N802
+            self._forward(write_body=False)
+
+        def do_OPTIONS(self) -> None:  # noqa: N802
+            self._forward()
+
+        def _forward(self, *, write_body: bool = True) -> None:
+            try:
+                length = int(self.headers.get("content-length", "0") or 0)
+            except ValueError:
+                self.send_error(400, "invalid content-length")
+                return
+            if length < 0 or length > MAX_REQUEST_BODY:
+                self.send_error(413, "request body too large")
+                return
             body = self.rfile.read(length) if length else b""
             headers = {key: value for key, value in self.headers.items() if key.lower() not in HOP_BY_HOP}
             trace_id = f"proxy_{uuid4().hex[:12]}"
@@ -156,7 +171,8 @@ def _handler_factory(upstream: str | None, store: Path, mode: str, cassette: Cas
             self.send_header("content-length", str(len(response_body)))
             self.send_header("x-agent-forensics-replay", "1" if replayed else "0")
             self.end_headers()
-            self.wfile.write(response_body)
+            if write_body:
+                self.wfile.write(response_body)
 
         def log_message(self, fmt: str, *args: object) -> None:
             print(f"[proxy] {self.address_string()} {fmt % args}")

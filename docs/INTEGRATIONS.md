@@ -2,6 +2,15 @@
 
 Agent Forensics keeps the core dependency-free. Framework adapters are duck-typed, notification integrations use the Python standard library, and remote storage clients are optional extras.
 
+## Readiness matrix
+
+```bash
+af integrations status
+af integrations status --json
+```
+
+The status command is offline: it checks local packages, executables and whether the usual environment variables are present, without contacting providers. Framework adapters remain available even when the target framework is not installed; the `configured` field indicates whether that runtime package is present.
+
 ## Agent frameworks
 
 - `LangGraphAdapter`: run/chain/LLM/message/tool lifecycle.

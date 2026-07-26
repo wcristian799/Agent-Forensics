@@ -19,6 +19,7 @@ Authorization: Bearer <token>
 
 - `GET /api/v1/health`
 - `GET /api/v1/metrics`
+- `GET /api/v1/integrations`
 - `GET /api/v1/openapi.json`
 
 ## Trace reads
