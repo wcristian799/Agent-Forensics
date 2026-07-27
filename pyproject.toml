@@ -9,7 +9,12 @@ description = "Causal debugging, deterministic replay and benchmarking for softw
 readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "Apache-2.0"}
-authors = [{name = "Agent Forensics Contributors"}]
+authors = [
+  {name = "Wellington Cristian de Almeida Santos"}
+]
+maintainers = [
+  {name = "Wellington Cristian de Almeida Santos"}
+]
 keywords = ["ai-agents", "debugging", "replay", "causal-inference", "llm", "software-engineering"]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
@@ -39,6 +44,8 @@ Homepage = "https://github.com/wcristian799/Agent-Forensics"
 Repository = "https://github.com/wcristian799/Agent-Forensics"
 Issues = "https://github.com/wcristian799/Agent-Forensics/issues"
 Documentation = "https://github.com/wcristian799/Agent-Forensics#readme"
+LinkedIn = "https://www.linkedin.com/in/wellington-cristian-b3b7b3b2/"
+Author = "https://github.com/wcristian799"
 
 [project.scripts]
 af = "agent_forensics.cli:main"

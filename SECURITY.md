@@ -8,6 +8,15 @@ The `1.x` line receives security fixes.
 
 Do not open a public issue containing exploit details, credentials or private traces. Contact the maintainers privately through the repository security advisory flow.
 
+## Responsável pelo projeto
+
+O mantenedor principal e responsável pela coordenação de segurança é **Wellington Cristian de Almeida Santos** (`@wcristian799`).
+
+- GitHub: [@wcristian799](https://github.com/wcristian799)
+- LinkedIn: [Wellington Cristian](https://www.linkedin.com/in/wellington-cristian-b3b7b3b2/)
+
+Use o fluxo privado de Security Advisories do GitHub para vulnerabilidades. Não envie segredos ou traces privados pelo LinkedIn ou por issues públicas.
+
 ## Security boundary
 
 Agent Forensics executes recorded commands. A trace may contain source code, prompts, credentials, personal data and proprietary tool output. Use disposable containers or VMs for untrusted agents.

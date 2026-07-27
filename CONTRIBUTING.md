@@ -76,3 +76,14 @@ Metadata-only SWE-bench imports are valid provenance records but are not counted
 - Dataclasses for stable data contracts.
 - Explicit error handling around subprocesses, archives, files and untrusted JSON.
 - No hidden network calls in tests.
+## Autoria e governança
+
+O Agent Forensics foi criado por **Wellington Cristian de Almeida Santos** (`@wcristian799`), mantenedor principal do projeto.
+
+- GitHub: [@wcristian799](https://github.com/wcristian799)
+- LinkedIn: [Wellington Cristian](https://www.linkedin.com/in/wellington-cristian-b3b7b3b2/)
+- Governança: [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md)
+- Autores: [`AUTHORS.md`](AUTHORS.md)
+
+Contribuições devem preservar os arquivos de licença, autoria, citação e atribuição. A autoria de cada contribuição permanece registrada no histórico Git.
+

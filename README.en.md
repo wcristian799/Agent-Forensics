@@ -75,6 +75,20 @@ Release checks are split so subprocess replay, coverage, and clean-wheel validat
 
 For SDK, integrations, security, API and detailed examples, see the complete [`README.md`](README.md) and [`docs/`](docs/).
 
+## Author and maintainer
+
+**Wellington Cristian**, publicly known as **wcristian799**, is the creator, principal author and lead maintainer of Agent Forensics.
+
+- GitHub: [@wcristian799](https://github.com/wcristian799)
+- LinkedIn: [Wellington Cristian](https://www.linkedin.com/in/wellington-cristian-b3b7b3b2/)
+
+Authorship and governance documents:
+
+- [`AUTHORS.md`](AUTHORS.md)
+- [`NOTICE`](NOTICE)
+- [`CITATION.cff`](CITATION.cff)
+- [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md)
+
 ## License
 
 Apache-2.0.

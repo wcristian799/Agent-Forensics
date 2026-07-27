@@ -1,0 +1,23 @@
+# Criador e mantenedor principal
+* @wcristian799
+
+# Runtime principal
+/src/agent_forensics/ @wcristian799
+
+# Documentação, autoria e governança
+/README.md @wcristian799
+/README.en.md @wcristian799
+/AUTHORS.md @wcristian799
+/CITATION.cff @wcristian799
+/LICENSE @wcristian799
+/NOTICE @wcristian799
+/docs/GOVERNANCE.md @wcristian799
+
+# Segurança
+/SECURITY.md @wcristian799
+/docs/SECURITY_COMPLIANCE.md @wcristian799
+/docs/THREAT_MODEL.md @wcristian799
+
+# Releases e CI
+/pyproject.toml @wcristian799
+/.github/workflows/ @wcristian799
