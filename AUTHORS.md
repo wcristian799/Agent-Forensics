@@ -9,8 +9,6 @@ Também conhecido publicamente como **Wellington Cristian** e **@wcristian799**.
 Criador, autor principal e mantenedor líder do **Agent Forensics**.
 
 - GitHub: [@wcristian799](https://github.com/wcristian799)
-- LinkedIn: [Wellington Cristian](https://www.linkedin.com/in/wellington-cristian-b3b7b3b2/)
-- Organização: **Werys House**
 
 Wellington Cristian idealizou o projeto, definiu sua arquitetura original e liderou a implementação inicial dos mecanismos de depuração causal, replay determinístico, instrumentação de traces, intervenções contrafactuais e benchmarking.
 
