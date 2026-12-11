@@ -676,14 +676,7 @@ Documentação:
   Criador, autor principal e mantenedor do Agent Forensics.
 </p>
 
-<p align="center">
-  <a href="https://github.com/wcristian799">
-    <img src="https://img.shields.io/badge/GitHub-wcristian799-181717?logo=github" alt="GitHub de Wellington Cristian">
-  </a>
-  <a href="https://www.linkedin.com/in/wellington-cristian-b3b7b3b2/">
-    <img src="https://img.shields.io/badge/LinkedIn-Wellington%20Cristian-0A66C2?logo=linkedin" alt="LinkedIn de Wellington Cristian">
-  </a>
-</p>
+
 
 O **Agent Forensics** foi idealizado e inicialmente desenvolvido por **Wellington Cristian**, com foco em confiabilidade, depuração causal, reprodutibilidade e observabilidade de agentes de inteligência artificial.
 
