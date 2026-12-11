@@ -13,7 +13,6 @@ Do not open a public issue containing exploit details, credentials or private tr
 O mantenedor principal e responsável pela coordenação de segurança é **Wellington Cristian de Almeida Santos** (`@wcristian799`).
 
 - GitHub: [@wcristian799](https://github.com/wcristian799)
-- LinkedIn: [Wellington Cristian](https://www.linkedin.com/in/wellington-cristian-b3b7b3b2/)
 
 Use o fluxo privado de Security Advisories do GitHub para vulnerabilidades. Não envie segredos ou traces privados pelo LinkedIn ou por issues públicas.
 
