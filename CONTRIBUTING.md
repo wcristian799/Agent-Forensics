@@ -81,7 +81,6 @@ Metadata-only SWE-bench imports are valid provenance records but are not counted
 O Agent Forensics foi criado por **Wellington Cristian de Almeida Santos** (`@wcristian799`), mantenedor principal do projeto.
 
 - GitHub: [@wcristian799](https://github.com/wcristian799)
-- LinkedIn: [Wellington Cristian](https://www.linkedin.com/in/wellington-cristian-b3b7b3b2/)
 - Governança: [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md)
 - Autores: [`AUTHORS.md`](AUTHORS.md)
 
