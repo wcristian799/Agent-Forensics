@@ -5,8 +5,6 @@
 O Agent Forensics foi fundado por **Wellington Cristian A. S.**, também conhecido como **wcristian799** (`@wcristian799`).
 
 - GitHub: [@wcristian799](https://github.com/wcristian799)
-- LinkedIn: [Wellington Cristian](https://www.linkedin.com/in/wellington-cristian-b3b7b3b2/)
-- Organização: **Werys House**
 
 ## Mantenedor principal
 
